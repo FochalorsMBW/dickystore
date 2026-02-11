@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disto</title>
+    <meta name="description"
+        content="Experience premium shopping with Luxe. Curated collections for the modern lifestyle.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="nav-brand">Disto.</a>
+
+            <ul class="nav-links">
+                <li><a href="#products" onclick="handleNav('New Arrivals'); return false;">New Arrivals</a></li>
+                <li><a href="#collections-section"
+                        onclick="document.getElementById('collections-section').scrollIntoView({ behavior: 'smooth' }); return false;">Collections</a>
+                </li>
+                <li><a href="#products" onclick="handleNav('Accessories'); return false;">Accessories</a></li>
+                <li><a href="#products" onclick="handleNav('Sale'); return false;">Sale</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="search-wrapper">
+                    <input type="text" id="search-input" placeholder="Search products...">
+                    <button class="btn-icon">
+                        <i class="ph ph-magnifying-glass"></i>
+                    </button>
+                </div>
+                <button class="btn-icon cart-btn" id="cart-toggle">
+                    <i class="ph ph-shopping-cart" style="font-size: 1.5rem;"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="btn-icon mobile-menu-btn" id="mobile-menu-toggle">
+                    <i class="ph ph-list" style="font-size: 1.5rem;"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="btn-icon" id="close-mobile-menu" style="position: absolute; top: 1rem; right: 1rem;">
+            <i class="ph ph-x" style="font-size: 2rem;"></i>
+        </button>
+        <a href="#" onclick="handleNav('New Arrivals')">New Arrivals</a>
+        <a href="#"
+            onclick="document.getElementById('collections-section').scrollIntoView({ behavior: 'smooth' }); closeMobileMenu();">Collections</a>
+        <a href="#" onclick="handleNav('Accessories')">Accessories</a>
+        <a href="#" onclick="handleNav('Sale')">Sale</a>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-content">
+            <h1 class="hero-title">Elevate Your Everyday.</h1>
+            <p class="hero-subtitle">Discover our new summer collection. Minimalism meets functionality in every piece.
+            </p>
+            <a href="#products" class="btn btn-primary">
+                Shop Now <i class="ph ph-arrow-right"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Flash Sale Section -->
+        <section class="flash-sale-section">
+            <div class="container">
+                <div class="flash-header">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <h2 class="section-title" style="margin: 0; text-align: left; transform: none; left: 0;">⚡ Flash
+                            Sale</h2>
+                        <div class="countdown" id="countdown-timer">
+                            <span>02</span>:<span>15</span>:<span>45</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <button class="btn-icon" onclick="scrollFlashSale(-1)">
+                            <i class="ph ph-caret-left"></i>
+                        </button>
+                        <button class="btn-icon" onclick="scrollFlashSale(1)">
+                            <i class="ph ph-caret-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="flash-scroll-container" id="flash-sale-container">
+                    <!-- Flash sale items injected via JS -->
+                </div>
+        </section>
+
+
+        <!-- Collections Section -->
+        <section id="collections-section" class="collections-section">
+            <div class="container">
+                <h2 class="section-title">Curated Collections</h2>
+                <div class="collections-grid" id="collections-grid">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- New Arrivals (Main Grid) -->
+        <section id="products" class="products-section">
+            <div class="container">
+                <h2 class="section-title">New Arrivals</h2>
+
+                <!-- Filters & Sorting -->
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem; margin-bottom: 3rem;"
+                    class="reveal">
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
+                        <button class="btn btn-secondary" onclick="renderProducts('All')"
+                            style="margin: 0; background: var(--text-main); color: white; border: none;">All</button>
+                        <button class="btn btn-secondary" onclick="renderProducts('Fashion')"
+                            style="margin: 0;">Fashion</button>
+                        <button class="btn btn-secondary" onclick="renderProducts('Tech')"
+                            style="margin: 0;">Tech</button>
+                        <button class="btn btn-secondary" onclick="renderProducts('Home')"
+                            style="margin: 0;">Home</button>
+                        <button class="btn btn-secondary" onclick="renderProducts('Accessories')"
+                            style="margin: 0;">Accessories</button>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-size: 0.9rem; color: var(--text-muted);">Sort by:</span>
+                        <select id="sort-select"
+                            style="padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); background: transparent;">
+                            <option value="default">Featured</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="name-asc">Name: A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="product-grid">
+                    <!-- Products will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Accessories Highlight -->
+        <section id="accessories-highlight" class="products-section" style="background-color: #F5F5F4;">
+            <div class="container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h2 class="section-title" style="margin-bottom: 0;">Essential Accessories</h2>
+                    <a href="#"
+                        onclick="renderProducts('Accessories'); document.getElementById('products').scrollIntoView({behavior: 'smooth'}); return false;"
+                        class="btn-link"
+                        style="color: var(--primary); text-decoration: none; border-bottom: 1px solid currentColor;">View
+                        All</a>
+                </div>
+                <div class="product-grid" id="accessories-grid">
+                    <!-- Injected -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sale Highlight -->
+        <section id="sale-highlight" class="products-section">
+            <div class="container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h2 class="section-title" style="margin-bottom: 0; color: var(--danger);">Season Sale</h2>
+                    <a href="#"
+                        onclick="renderProducts('Sale'); document.getElementById('products').scrollIntoView({behavior: 'smooth'}); return false;"
+                        class="btn-link"
+                        style="color: var(--danger); text-decoration: none; border-bottom: 1px solid currentColor;">View
+                        Offers</a>
+                </div>
+                <div class="product-grid" id="sale-grid">
+                    <!-- Injected -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="btn-icon" id="close-cart">
+                <i class="ph ph-x" style="font-size: 1.5rem;"></i>
+            </button>
+        </div>
+
+        <div class="cart-body" id="cart-items">
+            <!-- Cart items injected here -->
+            <div style="text-align: center; color: var(--text-muted); padding-top: 2rem;">
+                Your cart is empty.
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="openCheckout()">
+                Checkout <i class="ph ph-credit-card"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container" style="text-align: center; padding: 4rem 0;">
+            <h3>Join the List</h3>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Sign up for updates and exclusive access to
+                new
+                collections.</p>
+            <form class="newsletter-form"
+                onsubmit="event.preventDefault(); showToast('Subscribed successfully!', 'success');"
+                style="display: inline-flex; border-bottom: 1px solid var(--text-main); padding-bottom: 0.5rem;">
+                <input type="email" placeholder="Email address" required
+                    style="border: none; background: transparent; outline: none; width: 250px; font-family: var(--font-body);">
+                <button type="submit" class="btn-icon" style="padding: 0;"><i class="ph ph-arrow-right"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Disto.</h3>
+                    <p>Elevating your everyday with curated premium essentials.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#" onclick="handleNav('New Arrivals'); return false;">New Arrivals</a></li>
+                        <li><a href="#" onclick="handleNav('Accessories'); return false;">Accessories</a></li>
+                        <li><a href="#" onclick="handleNav('Tech'); return false;">Tech</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Dicky Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="#" class="nav-item active" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+            <i class="ph ph-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="#collections-section" class="nav-item"
+            onclick="document.getElementById('collections-section').scrollIntoView({behavior: 'smooth'}); return false;">
+            <i class="ph ph-squares-four"></i>
+            <span>Collections</span>
+        </a>
+        <a href="#" class="nav-item" onclick="openCart()">
+            <i class="ph ph-shopping-cart"></i>
+            <span>Cart</span>
+            <div class="nav-cart-badge" id="mobile-cart-count">0</div>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="ph ph-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="quick-view-modal">
+        <div class="modal-content">
+            <button class="btn-icon modal-close" onclick="closeQuickView()"><i class="ph ph-x"></i></button>
+            <div class="modal-body" id="quick-view-body">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="checkout-modal-container">
+            <div class="checkout-header-wrapper">
+                <h3 class="checkout-header">Checkout</h3>
+                <button class="btn-icon" onclick="closeCheckout()"><i class="ph ph-x"
+                        style="font-size: 1.5rem;"></i></button>
+            </div>
+
+            <div class="checkout-body">
+                <!-- Order Summary -->
+                <div style="margin-bottom: 3rem;">
+                    <h4 class="checkout-subheading">Order Summary</h4>
+                    <div id="checkout-items">
+                        <!-- Items injected here -->
+                    </div>
+                    <div class="checkout-total-row">
+                        <span>Total to Pay</span>
+                        <span id="checkout-total">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div>
+                    <h4 class="checkout-subheading">Select Payment Method</h4>
+
+                    <span class="payment-section-title">Bank Transfer</span>
+                    <div class="payment-grid">
+                        <div class="payment-card" onclick="selectPaymentMethod('bca', this)">
+                            <i class="ph ph-bank" style="font-size: 2rem;"></i>
+                            <span>BCA</span>
+                        </div>
+                        <div class="payment-card" onclick="selectPaymentMethod('mandiri', this)">
+                            <i class="ph ph-bank" style="font-size: 2rem;"></i>
+                            <span>Mandiri</span>
+                        </div>
+                        <div class="payment-card" onclick="selectPaymentMethod('bni', this)">
+                            <i class="ph ph-bank" style="font-size: 2rem;"></i>
+                            <span>BNI</span>
+                        </div>
+                        <div class="payment-card" onclick="selectPaymentMethod('bri', this)">
+                            <i class="ph ph-bank" style="font-size: 2rem;"></i>
+                            <span>BRI</span>
+                        </div>
+                    </div>
+
+                    <span class="payment-section-title">E-Wallet</span>
+                    <div class="payment-grid">
+                        <div class="payment-card" onclick="selectPaymentMethod('gopay', this)">
+                            <i class="ph ph-wallet" style="font-size: 2rem;"></i>
+                            <span>GoPay</span>
+                        </div>
+                        <div class="payment-card" onclick="selectPaymentMethod('ovo', this)">
+                            <i class="ph ph-wallet" style="font-size: 2rem;"></i>
+                            <span>OVO</span>
+                        </div>
+                        <div class="payment-card" onclick="selectPaymentMethod('dana', this)">
+                            <i class="ph ph-wallet" style="font-size: 2rem;"></i>
+                            <span>Dana</span>
+                        </div>
+                        <div class="payment-card" onclick="selectPaymentMethod('shopeepay', this)">
+                            <i class="ph ph-bag" style="font-size: 2rem;"></i>
+                            <span>ShopeePay</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="pay-btn" onclick="processPayment()"
+                    style="width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1rem;">
+                    Pay Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/app.js"></script>
+</body>
+
+</html>
